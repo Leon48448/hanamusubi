@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華結び - Hanamusubi - 男性専用 真剣交際サービス</title>
+<style>
+:root {
+--deep-blue: #0D1B2A;
+--charcoal: #1F1F1F;
+--champagne: #d4af37;
+--light-gold: #f4e4a6;
+--white: #ffffff;
+--light-gray: #f5f7fa;
+--transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif;
+}
+html {
+scroll-behavior: smooth;
+}
+body {
+color: var(--charcoal);
+line-height: 1.6;
+background-color: var(--white);
+overflow-x: hidden;
+width: 100%;
+}
+.container {
+width: 100%;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 15px;
+}
+section {
+padding: 50px 0;
+position: relative;
+}
+h1, h2, h3 {
+font-weight: 600;
+line-height: 1.3;
+margin-bottom: 15px;
+color: var(--deep-blue);
+}
+h1 {
+font-size: 2.2rem;
+text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+h2 {
+font-size: 1.8rem;
+text-align: center;
+margin-bottom: 30px;
+position: relative;
+}
+h2:after {
+content: '';
+display: block;
+width: 50px;
+height: 3px;
+background: linear-gradient(90deg, var(--champagne), var(--light-gold));
+position: absolute;
+bottom: -12px;
+left: 50%;
+transform: translateX(-50%);
+border-radius: 2px;
+}
+p {
+margin-bottom: 12px;
+font-size: 0.95rem;
+}
+.btn {
+display: inline-block;
+padding: 12px 12px;
+background: linear-gradient(135deg, var(--champagne), var(--light-gold));
+color: var(--deep-blue);
+text-decoration: none;
+border-radius: 50px;
+font-weight: 600;
+transition: var(--transition);
+border: none;
+cursor: pointer;
+font-size: 0.95rem;
+box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+position: relative;
+overflow: hidden;
+z-index: 1;
+}
+.btn:before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 0%;
+height: 100%;
+background: linear-gradient(135deg, var(--light-gold), var(--champagne));
+transition: var(--transition);
+z-index: -1;
+}
+.btn:hover {
+transform: translateY(-3px);
+box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+}
+.btn:hover:before {
+width: 100%;
+}
+.btn-secondary {
+background: transparent;
+border: 2px solid var(--champagne);
+color: var(--champagne);
+box-shadow: none;
+}
+.btn-secondary:hover {
+background: rgba(212, 175, 55, 0.1);
+}
+.particles-background {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: -1;
+background: linear-gradient(135deg, rgba(26, 43, 76, 0.03) 0%, rgba(212, 175, 55, 0.03) 100%);
+}
+header {
+background: rgba(26, 43, 76, 0.95);
+color: var(--white);
+padding: 12px 0;
+position: fixed;
+width: 100%;
+top: 0;
+z-index: 1000;
+box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+transition: var(--transition);
+}
+header.scrolled {
+padding: 10px 0;
+background: rgba(26, 43, 76, 0.98);
+backdrop-filter: blur(10px);
+}
+.header-container {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.logo {
+font-size: 1.6rem;
+font-weight: 700;
+color: var(--champagne);
+display: flex;
+align-items: center;
+}
+.logo i {
+margin-right: 8px;
+font-size: 1.4rem;
+animation: pulse 2s infinite;
+}
+.logo span {
+color: var(--white);
+}
+nav ul {
+display: flex;
+list-style: none;
+}
+nav li {
+margin-left: 20px;
+position: relative;
+}
+nav a {
+color: var(--white);
+text-decoration: none;
+font-weight: 500;
+transition: var(--transition);
+padding: 5px 0;
+font-size: 0.9rem;
+}
+nav a:after {
+content: '';
+position: absolute;
+width: 0;
+height: 2px;
+bottom: 0;
+left: 0;
+background: var(--champagne);
+transition: var(--transition);
+}
+nav a:hover {
+color: var(--champagne);
+}
+nav a:hover:after {
+width: 100%;
+}
+.hero {
+background: linear-gradient(rgba(26, 43, 76, 0.85), rgba(26, 43, 76, 0.9)), url('Assests/image1.15.jpg');
+background-size: cover;
+background-position: center;
+color: var(--white);
+padding: 130px 0 60px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.hero-content {
+position: relative;
+z-index: 2;
+animation: fadeInUp 1s ease-out;
+}
+.hero h1 {
+color: var(--white);
+font-size: 2.2rem;
+margin-bottom: 15px;
+text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.hero p {
+font-size: 1.1rem;
+max-width: 800px;
+margin: 0 auto 25px;
+opacity: 0.9;
+}
+.hero-buttons {
+display: flex;
+justify-content: center;
+gap: 12px;
+flex-wrap: wrap;
+}
+.floating-elements {
+position: absolute;
+width: 100%;
+height: 100%;
+top: 0;
+left: 0;
+overflow: hidden;
+z-index: 1;
+}
+.floating-element {
+position: absolute;
+background: rgba(255,255,255,0.1);
+border-radius: 50%;
+animation: float 15s infinite linear;
+}
+.floating-element:nth-child(1) {
+width: 60px;
+height: 60px;
+top: 10%;
+left: 10%;
+animation-delay: 0s;
+}
+.floating-element:nth-child(2) {
+width: 90px;
+height: 90px;
+top: 70%;
+left: 80%;
+animation-delay: 2s;
+}
+.floating-element:nth-child(3) {
+width: 50px;
+height: 50px;
+top: 50%;
+left: 5%;
+animation-delay: 4s;
+}
+.floating-element:nth-child(4) {
+width: 80px;
+height: 80px;
+top: 20%;
+left: 85%;
+animation-delay: 6s;
+}
+.hero-animation {
+position: absolute;
+width: 100%;
+height: 100%;
+top: 0;
+left: 0;
+z-index: 1;
+overflow: hidden;
+}
+.heart-animation {
+position: absolute;
+color: rgba(212, 175, 55, 0.3);
+font-size: 1.5rem;
+animation: heartFloat 8s infinite linear;
+opacity: 0;
+}
+.hero-text-animation {
+position: relative;
+overflow: hidden;
+}
+.hero-text-animation span {
+display: inline-block;
+opacity: 0;
+transform: translateY(30px);
+animation: textReveal 0.8s forwards;
+}
+.video-section {
+background: var(--light-gray);
+padding: 40px 0;
+text-align: center;
+}
+.video-container {
+max-width: 900px;
+margin: 0 auto;
+border-radius: 10px;
+overflow: hidden;
+box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+position: relative;
+transform: translateY(30px);
+opacity: 0;
+transition: all 1s ease;
+}
+.video-container.visible {
+transform: translateY(0);
+opacity: 1;
+}
+.video-wrapper {
+position: relative;
+width: 100%;
+padding-bottom: 56.25%;
+height: 0;
+}
+.video-wrapper video {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: var(--transition);
+}
+.video-wrapper:hover video {
+transform: scale(1.02);
+}
+.pain-points {
+background: var(--light-gray);
+position: relative;
+overflow: hidden;
+padding: 10px 0;
+}
+.pain-points-container {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 10px;
+}
+.pain-point {
+text-align: center;
+padding: 25px 20px;
+background: var(--white);
+border-radius: 10px;
+box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+transition: var(--transition);
+position: relative;
+overflow: hidden;
+z-index: 1;
+opacity: 0;
+transform: translateY(30px);
+}
+.pain-point.visible {
+opacity: 1;
+transform: translateY(0);
+}
+.pain-point:before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 4px;
+height: 100%;
+background: linear-gradient(to bottom, var(--champagne), var(--light-gold));
+transition: var(--transition);
+}
+.pain-point:hover {
+transform: translateY(-8px);
+box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+.pain-point:hover:before {
+width: 100%;
+opacity: 0.05;
+}
+.pain-point-icon {
+font-size: 2.5rem;
+margin-bottom: 15px;
+color: var(--champagne);
+display: inline-block;
+animation: bounce 2s infinite;
+}
+.pain-point h3 {
+font-size: 1.2rem;
+margin-bottom: 12px;
+}
+#features {
+padding: 10px 0;
+}
+.features-container {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 25px;
+}
+.feature {
+text-align: center;
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.feature.visible {
+opacity: 1;
+transform: translateY(0);
+}
+.feature-img {
+height: 200px;
+background-color: #eee;
+border-radius: 10px;
+margin-bottom: 15px;
+overflow: hidden;
+position: relative;
+box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+.feature-img img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: var(--transition);
+}
+.feature:hover .feature-img img {
+transform: scale(1.08);
+}
+.feature h3 {
+font-size: 1.2rem;
+margin-bottom: 12px;
+position: relative;
+display: inline-block;
+}
+.feature h3:after {
+content: '';
+position: absolute;
+width: 30px;
+height: 2px;
+background: var(--champagne);
+bottom: -6px;
+left: 50%;
+transform: translateX(-50%);
+border-radius: 2px;
+}
+.female-members {
+background: var(--light-gray);
+position: relative;
+overflow: hidden;
+padding: 10px 0;
+}
+.members-container {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 25px;
+}
+.member-card {
+background: var(--white);
+border-radius: 10px;
+overflow: hidden;
+box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+transition: var(--transition);
+opacity: 0;
+transform: translateY(30px);
+}
+.member-card.visible {
+opacity: 1;
+transform: translateY(0);
+}
+.member-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+.member-img {
+height: 250px;
+background-color: #eee;
+position: relative;
+overflow: hidden;
+}
+.member-img img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: var(--transition);
+}
+.member-card:hover .member-img img {
+transform: scale(1.1);
+}
+.member-info {
+padding: 20px;
+}
+.member-info h3 {
+font-size: 1.1rem;
+margin-bottom: 6px;
+}
+.member-age {
+color: var(--champagne);
+font-weight: 600;
+margin-bottom: 4px;
+display: flex;
+align-items: center;
+font-size: 0.85rem;
+}
+.member-age i {
+margin-right: 5px;
+}
+.member-occupation {
+font-weight: 600;
+margin-bottom: 10px;
+display: flex;
+align-items: center;
+font-size: 0.85rem;
+}
+.member-occupation i {
+margin-right: 5px;
+color: var(--deep-blue);
+}
+.verified-badge {
+display: inline-flex;
+align-items: center;
+background: var(--champagne);
+color: var(--deep-blue);
+font-size: 0.7rem;
+padding: 3px 8px;
+border-radius: 12px;
+margin-bottom: 10px;
+}
+.verified-badge i {
+margin-right: 3px;
+}
+.couple-gallery {
+background: var(--white);
+padding: 10px 0;
+}
+.gallery-container {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 20px;
+}
+.gallery-item {
+border-radius: 10px;
+overflow: hidden;
+height: 250px;
+position: relative;
+box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+opacity: 0;
+transform: scale(0.8);
+transition: all 0.8s ease;
+}
+.gallery-item.visible {
+opacity: 1;
+transform: scale(1);
+}
+.gallery-item img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: var(--transition);
+}
+.gallery-item:hover img {
+transform: scale(1.1);
+}
+.gallery-overlay {
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+background: linear-gradient(transparent, rgba(0,0,0,0.7));
+color: white;
+padding: 15px;
+transform: translateY(100%);
+transition: var(--transition);
+}
+.gallery-item:hover .gallery-overlay {
+transform: translateY(0);
+}
+#stories {
+padding: 10 px 0;
+}
+.stories-container {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 10px;
+}
+.story {
+background: var(--white);
+padding: 10px 20px;
+border-radius: 10px;
+box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+position: relative;
+transition: var(--transition);
+opacity: 0;
+transform: translateX(-30px);
+}
+.story.visible {
+opacity: 1;
+transform: translateX(0);
+}
+.story:nth-child(even) {
+transform: translateX(30px);
+}
+.story:nth-child(even).visible {
+transform: translateX(0);
+}
+.story:hover {
+transform: translateY(-6px);
+box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+.story:before {
+content: '"';
+font-size: 4rem;
+color: var(--champagne);
+position: absolute;
+top: 8px;
+left: 12px;
+opacity: 0.2;
+line-height: 1;
+}
+.story p {
+font-style: italic;
+margin-bottom: 15px;
+position: relative;
+z-index: 1;
+font-size: 0.95rem;
+}
+.story-author {
+font-weight: 600;
+color: var(--deep-blue);
+display: flex;
+align-items: center;
+font-size: 0.85rem;
+}
+.story-author i {
+margin-right: 6px;
+color: var(--champagne);
+}
+.trust {
+background: var(--light-gray);
+text-align: center;
+padding: 10px 0;
+}
+.trust-logos {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 40px;
+margin-bottom: 40px;
+}
+.trust-logo {
+height: 60px;
+filter: grayscale(100%);
+opacity: 0.7;
+transition: var(--transition);
+}
+.trust-logo:hover {
+filter: grayscale(0%);
+opacity: 1;
+transform: scale(1.05);
+}
+.security-features {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 10px;
+margin-top: 25px;
+}
+.security-feature {
+text-align: center;
+padding: 10px 15px;
+background: var(--white);
+border-radius: 10px;
+box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+transition: var(--transition);
+}
+.security-feature:hover {
+transform: translateY(-6px);
+box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+.security-icon {
+font-size: 2.5rem;
+margin-bottom: 15px;
+color: var(--champagne);
+display: inline-block;
+}
+.cta {
+background: linear-gradient(rgba(26, 43, 76, 0.9), rgba(26, 43, 76, 0.95)), url('Assests/image1.5.jpg');
+background-size: cover;
+background-position: center;
+color: var(--white);
+text-align: center;
+padding: 60px 0;
+position: relative;
+overflow: hidden;
+}
+.cta h2 {
+color: var(--white);
+}
+.cta h2:after {
+background: var(--white);
+}
+.cta p {
+font-size: 1.1rem;
+max-width: 800px;
+margin: 0 auto 25px;
+opacity: 0.9;
+}
+.sparkle {
+position: absolute;
+width: 8px;
+height: 8px;
+background: var(--champagne);
+border-radius: 50%;
+animation: sparkle 3s infinite;
+opacity: 0;
+}
+footer {
+background: var(--deep-blue);
+color: var(--white);
+padding: 40px 0 20px;
+position: relative;
+}
+.footer-container {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 30px;
+margin-bottom: 25px;
+}
+.footer-logo {
+font-size: 1.6rem;
+font-weight: 700;
+color: var(--champagne);
+margin-bottom: 12px;
+display: flex;
+align-items: center;
+}
+.footer-logo i {
+margin-right: 6px;
+}
+.footer-about p {
+color: #ccc;
+font-size: 0.85rem;
+}
+.footer-links h3 {
+color: var(--white);
+margin-bottom: 15px;
+font-size: 1.1rem;
+position: relative;
+display: inline-block;
+}
+.footer-links h3:after {
+content: '';
+position: absolute;
+width: 20px;
+height: 2px;
+background: var(--champagne);
+bottom: -5px;
+left: 0;
+}
+.footer-links ul {
+list-style: none;
+}
+.footer-links li {
+margin-bottom: 8px;
+}
+.footer-links a {
+color: #ccc;
+text-decoration: none;
+transition: var(--transition);
+display: inline-block;
+font-size: 0.85rem;
+}
+.footer-links a:hover {
+color: var(--champagne);
+transform: translateX(3px);
+}
+.copyright {
+text-align: center;
+padding-top: 20px;
+border-top: 1px solid rgba(255,255,255,0.1);
+color: #999;
+font-size: 0.8rem;
+}
+@keyframes fadeInUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+@keyframes float {
+0% { transform: translateY(0) rotate(0deg); }
+50% { transform: translateY(-15px) rotate(180deg); }
+100% { transform: translateY(0) rotate(360deg); }
+}
+@keyframes bounce {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-8px); }
+}
+@keyframes pulse {
+0% { transform: scale(1); }
+50% { transform: scale(1.05); }
+100% { transform: scale(1); }
+}
+@keyframes sparkle {
+0% { opacity: 0; transform: scale(0); }
+50% { opacity: 1; transform: scale(1); }
+100% { opacity: 0; transform: scale(0); }
+}
+@keyframes heartFloat {
+0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+10% { opacity: 0.7; }
+90% { opacity: 0.7; }
+100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+@keyframes textReveal {
+0% { opacity: 0; transform: translateY(30px); }
+100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile-specific fixes */
+@media (max-width: 768px) {
+body {
+width: 100%;
+overflow-x: hidden;
+}
+.container {
+padding: 0 15px;
+width: 100%;
+}
+header .container {
+padding: 0 15px;
+}
+.hero .container {
+padding: 0 15px;
+}
+h1 { font-size: 1.7rem; }
+h2 { font-size: 1.4rem; }
+.hero { padding: 110px 0 40px; }
+.hero h1 { font-size: 1.7rem; }
+.hero p { font-size: 1rem; }
+nav ul { 
+display: none; 
+}
+nav li { margin: 6px 0; }
+section { padding: 40px 0; }
+.hero-buttons { flex-direction: column; align-items: center; }
+.btn { width: 100%; max-width: 260px; text-align: center; }
+}
+
+@media (max-width: 576px) {
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.3rem; }
+.container { padding: 0 15px; }
+.hero-buttons { gap: 10px; }
+.btn { padding: 10px 20px; font-size: 0.9rem; }
+section { padding: 35px 0; }
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="particles-background" id="particles-js"></div>
+<header id="header">
+<div class="container header-container">
+<div class="logo"><i class="fas fa-heart"></i>華<span>結び</span></div>
+<nav>
+<ul id="nav-menu">
+<li><a href="#features">サービスの特徴</a></li>
+<li><a href="#members">女性会員</a></li>
+<li><a href="#gallery">成功カップル</a></li>
+<li><a href="#stories">成功ストーリー</a></li>
+<li><a href="#trust">安心と信頼</a></li>
+<li><a href="#" class="btn btn-secondary">無料登録</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<section class="hero">
+<div class="hero-animation" id="hero-animation"></div>
+<div class="floating-elements">
+<div class="floating-element"></div>
+<div class="floating-element"></div>
+<div class="floating-element"></div>
+<div class="floating-element"></div>
+</div>
+<div class="container hero-content">
+<h1 class="hero-text-animation">本気のあなたに、ふさわしい女性との出会いを。</h1>
+<p>「華結び」は、質の高い女性会員と、真剣な関係を築きたい男性のための、厳選マッチングサービスです。</p>
+<div class="hero-buttons">
+<a href="https://line.me/ti/p/~hanamusubi88" class="btn">カスタマーサービスに連絡する</a>
+<a href="chatlink.html" class="btn btn-secondary">相方を紹介してほしい</a>
+</div>
+</div>
+</section>
+<section class="video-section">
+<div class="container">
+<h2>「華結び」が選ばれる理由</h2>
+<div class="video-container" id="video-container">
+<div class="video-wrapper">
+<video controls poster="Assests/image1.21.jpg">
+<source src="Assests/video.mp4" type="video/mp4">
+お使いのブラウザはビデオタグをサポートしていません。
+</video>
+</div>
+</div>
+</div>
+</section>
+<section class="pain-points">
+<div class="container">
+<h2>もう、まがい物の出会いには時間を割きたくない。</h2>
+<div class="pain-points-container">
+<div class="pain-point">
+<div class="pain-point-icon">🎭</div>
+<h3>プロフィールと実際の目的が違う女性が多い…</h3>
+<p><strong>厳格な本人確認と審査</strong>。当プラットフォームでは、身分証明書とプロフィールの確認を通過した<strong>本気の女性会員のみ</strong>がご利用できます。</p>
+</div>
+<div class="pain-point">
+<div class="pain-point-icon">⭐</div>
+<h3>理想に近く、教養のある女性になかなか出会えない…</h3>
+<p><strong>層の厚い女性会員</strong>。キャリアウーマン、専門職、教養豊かな方など、あなたの価値観に合う<strong>質の高い女性</strong>が集まっています。</p>
+</div>
+<div class="pain-point">
+<div class="pain-point-icon">⏱️</div>
+<h3>仕事が忙しく、効率的に出会いの機会を作りたい…</h3>
+<p><strong>AIによる精度の高い提案</strong>。あなたの条件や価値観に合致した女性をAIが自動的にランキング。貴重な時間を有効に使えます。</p>
+</div>
+</div>
+</div>
+</section>
+<section id="features">
+<div class="container">
+<h2>「華結び」が選ばれる3つの理由</h2>
+<div class="features-container">
+<div class="feature">
+<div class="feature-img">
+<img src="Assests/image24.jpg" alt="厳選された女性会員">
+</div>
+<h3>厳選された女性会員</h3>
+<p>当サービスでは、<strong>身分証明書による本人確認</strong>と<strong>プロフィールの人工審査</strong>の二段階を通過した女性のみが登録されています。<strong>誠実さと質の高さ</strong>をお約束します。女性会員の職業、学歴、趣味など、詳細なプロフィールからお探しください。</p>
+</div>
+<div class="feature">
+<div class="feature-img">
+<img src="Assests/image1.14.jpg" alt="AIマッチング">
+</div>
+<h3>男性に優しいAIマッチング</h3>
+<p>あなたの<strong>年収、職業、休日、将来設計</strong>などの生活スタイルと、<strong>求める女性像</strong>を詳細に入力。AIが膨大な女性会員データから、<strong>結婚を視野に入れた真剣な交際</strong>にふさわしい、最高の相性のパートナーをご紹介します。</p>
+</div>
+<div class="feature">
+<div class="feature-img">
+<img src="Assests/image23.jpg" alt="コンシェルジュサポート">
+</div>
+<h3>専任コンシェルジュによるデート支援</h3>
+<p>プロフィール作成のコツから、女性への最初のメッセージのアドバイス、デートプランの提案まで、<strong>男性の立場に立った専任コンシェルジュ</strong>が完全サポート。交際経験に不安がある方も、安心してご利用いただけます。</p>
+</div>
+</div>
+</div>
+</section>
+<section id="members" class="female-members">
+<div class="container">
+<h2>「華結び」に登録する女性会員の一例</h2>
+<div class="members-container">
+<div class="member-card">
+<div class="member-img">
+<img src="Assests/image1.13.jpg" alt="女性会員A">
+</div>
+<div class="member-info">
+<div class="member-age"><i class="fas fa-map-marker-alt"></i> 28歳 / 東京</div>
+<div class="member-occupation"><i class="fas fa-briefcase"></i> 外資系企業 マーケティング</div>
+<p>「仕事も私生活も充実させたい。趣味はワインと美術館巡り。価値観を共有できる、しっかりとした男性と出会いたいです。」</p>
+</div>
+</div>
+<div class="member-card">
+<div class="member-img">
+<img src="Assests/image1.999.jpg" alt="女性会員B">
+</div>
+<div class="member-info">
+<div class="verified-badge"><i class="fas fa-check-circle"></i> 本人確認済み</div>
+<div class="member-age"><i class="fas fa-map-marker-alt"></i> 32歳 / 神奈川</div>
+<div class="member-occupation"><i class="fas fa-briefcase"></i> 薬剤師</div>
+<p>「穏やかで家庭的な時間を大切にします。将来は2人で趣味を楽しめる、温かい家庭を築いていきたいです。」</p>
+</div>
+</div>
+<div class="member-card">
+<div class="member-img">
+<img src="Assests/image1.20.jpg" alt="女性会員C">
+</div>
+<div class="member-info">
+<div class="verified-badge"><i class="fas fa-check-circle"></i> 本人確認済み</div>
+<div class="member-age"><i class="fas fa-map-marker-alt"></i> 30歳 / 大阪</div>
+<div class="member-occupation"><i class="fas fa-briefcase"></i> 大学講師</div>
+<p>「知的な会話を楽しめる相手を探しています。お互いのキャリアを尊重し合いながら、成長できる関係を築きたいです。」</p>
+</div>
+</div>
+</div>
+<p style="text-align: center; margin-top: 25px; font-size: 0.85rem;">※ 全てのプロフィールは運営による審査を通過しています。</p>
+</div>
+</section>
+<section id="gallery" class="couple-gallery">
+<div class="container">
+<h2>華結びで出会った幸せなカップル</h2>
+<div class="gallery-container">
+<div class="gallery-item">
+<img src="Assests/images22.jpg" alt="カップル1">
+<div class="gallery-overlay">
+<h3>山田さん & 佐藤さん</h3>
+<p>出会ってから1年、結婚を決意しました</p>
+</div>
+</div>
+<div class="gallery-item">
+<img src="Assests/image21.jpg" alt="カップル2">
+<div class="gallery-overlay">
+<h3>鈴木さん & 高橋さん</h3>
+<p>共通の趣味で意気投合、交際1年目</p>
+</div>
+</div>
+<div class="gallery-item">
+<img src="Assests/image1.4.jpg" alt="カップル3">
+<div class="gallery-overlay">
+<h3>伊藤さん & 渡辺さん</h3>
+<p>華結びで出会い、半年で婚約</p>
+</div>
+</div>
+<div class="gallery-item">
+<img src="Assests/image1.5.jpg" alt="カップル4">
+<div class="gallery-overlay">
+<h3>中村さん & 小林さん</h3>
+<p>価値観が合うパートナーに出遇えました</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="stories">
+<div class="container">
+<h2>先輩男性会員の成功ストーリー</h2>
+<div class="stories-container">
+<div class="story">
+<p>今までに出会った方とは次元が違う。教養と芯のある今の妻と出会え、人生が豊かになりました。「華結び」の審査の厳しさが、結果的に最高のご縁を結んでくれました。</p>
+<div class="story-author"><i class="fas fa-user"></i> 40歳，IT企業役員</div>
+</div>
+<div class="story">
+<p>時間がなく、効率的に出会いを探す必要がありました。コンシェルジュのアドバイスでプロフィールを改善したら、想像以上に素晴らしい女性から反応があり、現在交際中です。</p>
+<div class="story-author"><i class="fas fa-user"></i> 45歳，医師</div>
+</div>
+</div>
+</div>
+</section>
+<section id="trust" class="trust">
+<div class="container">
+<h2>安心と信頼のために</h2>
+<div class="trust-logos">
+<div class="trust-logo" style="background-color: #eee; width: 150px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 5px; font-weight: bold; font-size: 0.9rem;">日経新聞</div>
+<div class="trust-logo" style="background-color: #eee; width: 150px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 5px; font-weight: bold; font-size: 0.9rem;">Forbes JAPAN</div>
+</div>
+<div class="security-features">
+<div class="security-feature">
+<div class="security-icon"><i class="fas fa-lock"></i></div>
+<h3>完全な本人確認</h3>
+<p>すべての会員が厳格な本人確認を通過</p>
+</div>
+<div class="security-feature">
+<div class="security-icon"><i class="fas fa-shield-alt"></i></div>
+<h3>プライバシー保護</h3>
+<p>個人情報は厳重に保護、非公開設定可能</p>
+</div>
+<div class="security-feature">
+<div class="security-icon"><i class="fas fa-eye"></i></div>
+<h3>24時間監視</h3>
+<p>不正行為を常時監視、安全な環境を提供</p>
+</div>
+</div>
+</div>
+</section>
+<section class="cta">
+<div class="container">
+<h2>ステータスの高いあなたに、ふさわしいパートナーを。</h2>
+<p>まずは無料で、あなたの条件に合う女性のプロフィールをご覧ください。</p>
+<a href="#" class="btn">無料で登録して、理想の女性を見つける</a>
+</div>
+</section>
+<footer>
+<div class="container">
+<div class="footer-container">
+<div class="footer-about">
+<div class="footer-logo"><i class="fas fa-heart"></i>華結び</div>
+<p>質の高い女性会員と、真剣な関係を築きたい男性のための、厳選マッチングサービスです。</p>
+</div>
+<div class="footer-links">
+<h3>サービス</h3>
+<ul>
+<li><a href="#">特徴</a></li>
+<li><a href="#">プラン</a></li>
+<li><a href="#">成功事例</a></li>
+<li><a href="#">よくある質問</a></li>
+</ul>
+</div>
+<div class="footer-links">
+<h3>会社情報</h3>
+<ul>
+<li><a href="#">運営会社</a></li>
+<li><a href="#">採用情報</a></li>
+<li><a href="#">お問い合わせ</a></li>
+</ul>
+</div>
+<div class="footer-links">
+<h3>法的情報</h3>
+<ul>
+<li><a href="#">利用規約</a></li>
+<li><a href="#">プライバシーポリシー</a></li>
+<li><a href="#">特定商取引法に基づく表記</a></li>
+</ul>
+</div>
+</div>
+<div class="copyright">
+© 2016 華結び株式会社. All Rights Reserved.
+</div>
+</div>
+</footer>
+<script>
+window.addEventListener('scroll', function() {
+const header = document.getElementById('header');
+if (window.scrollY > 50) {
+header.classList.add('scrolled');
+} else {
+header.classList.remove('scrolled');
+}
+});
+function checkVisibility() {
+const features = document.querySelectorAll('.feature');
+const members = document.querySelectorAll('.member-card');
+const stories = document.querySelectorAll('.story');
+const galleryItems = document.querySelectorAll('.gallery-item');
+const videoContainer = document.getElementById('video-container');
+const painPoints = document.querySelectorAll('.pain-point');
+features.forEach(feature => {
+const position = feature.getBoundingClientRect();
+if (position.top < window.innerHeight - 100) {
+feature.classList.add('visible');
+}
+});
+members.forEach(member => {
+const position = member.getBoundingClientRect();
+if (position.top < window.innerHeight - 100) {
+member.classList.add('visible');
+}
+});
+stories.forEach(story => {
+const position = story.getBoundingClientRect();
+if (position.top < window.innerHeight - 100) {
+story.classList.add('visible');
+}
+});
+galleryItems.forEach(item => {
+const position = item.getBoundingClientRect();
+if (position.top < window.innerHeight - 100) {
+item.classList.add('visible');
+}
+});
+painPoints.forEach(point => {
+const position = point.getBoundingClientRect();
+if (position.top < window.innerHeight - 100) {
+point.classList.add('visible');
+}
+});
+if (videoContainer) {
+const position = videoContainer.getBoundingClientRect();
+if (position.top < window.innerHeight - 100) {
+videoContainer.classList.add('visible');
+}
+}
+}
+window.addEventListener('scroll', checkVisibility);
+window.addEventListener('load', checkVisibility);
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function (e) {
+e.preventDefault();
+const targetId = this.getAttribute('href');
+if (targetId === '#') return;
+const targetElement = document.querySelector(targetId);
+if (targetElement) {
+window.scrollTo({
+top: targetElement.offsetTop - 70,
+behavior: 'smooth'
+});
+}
+});
+});
+function createSparkles() {
+const ctaSection = document.querySelector('.cta');
+if (!ctaSection) return;
+for (let i = 0; i < 12; i++) {
+const sparkle = document.createElement('div');
+sparkle.classList.add('sparkle');
+sparkle.style.left = Math.random() * 100 + '%';
+sparkle.style.top = Math.random() * 100 + '%';
+sparkle.style.animationDelay = Math.random() * 3 + 's';
+ctaSection.appendChild(sparkle);
+}
+}
+function createHeartAnimation() {
+const heroAnimation = document.getElementById('hero-animation');
+if (!heroAnimation) return;
+for (let i = 0; i < 12; i++) {
+const heart = document.createElement('div');
+heart.classList.add('heart-animation');
+heart.innerHTML = '<i class="fas fa-heart"></i>';
+heart.style.left = Math.random() * 100 + '%';
+heart.style.animationDelay = Math.random() * 8 + 's';
+heart.style.fontSize = (Math.random() * 15 + 12) + 'px';
+heroAnimation.appendChild(heart);
+}
+}
+function animateHeroText() {
+const heroTitle = document.querySelector('.hero-text-animation');
+if (!heroTitle) return;
+const text = heroTitle.textContent;
+heroTitle.textContent = '';
+for (let i = 0; i < text.length; i++) {
+const span = document.createElement('span');
+span.textContent = text[i];
+span.style.animationDelay = (i * 0.05) + 's';
+heroTitle.appendChild(span);
+}
+}
+window.addEventListener('load', function() {
+createSparkles();
+createHeartAnimation();
+animateHeroText();
+checkVisibility();
+});
+</script>
+</body>
+</html>
